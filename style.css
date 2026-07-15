@@ -1,0 +1,928 @@
+@import url('https://fonts.googleapis.com/css2?family=Racing+Sans+One&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+@import url('https://db.onlinewebfonts.com/c/89d11a443c316da80dcb8f5e1f63c86e?family=Bauhaus+93+V2'); 
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+html{
+    scroll-behavior: smooth;
+}
+body{
+    font-family: 'Roboto',sans-serif;
+    overflow-x: hidden;
+}
+/* z-index kept lower than the page sections below so the fixed off-canvas
+   menu stays hidden behind them (it's revealed by shifting .banner/.about/
+   etc. via the "active" state instead of raising its own z-index). */
+.side-menu{
+    position: fixed;
+    z-index: 5;
+    top: 0;
+    right: 0;
+    width: 300px;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    background-color: #ffffff;
+    background: url('img/side-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    transition: 0.3s;
+}
+.side-menu::before{
+    position: absolute;
+    content: '';
+    height: 100%;
+    width: 300px;
+    background: rgba(255, 255, 255, 0.3);
+}
+.side-menu ul {
+    position: relative;
+    text-align: left;
+}
+.side-menu ul li{
+    position: relative;
+    list-style: none;
+    margin-bottom: 10px;
+}
+.side-menu ul li a{
+    text-decoration: none;
+    font-size: 20px;
+    color: #467b63;
+}
+.banner{
+    overflow: hidden;
+    position: relative;
+    z-index: 10;
+    height: 100vh;
+    right: 0;
+    width: 100%;
+    background: url('img/bg.jpg') no-repeat;
+    background-position: center;
+    background-size: cover;
+    filter: brightness(105%);
+    transition: 0.5s;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    flex-direction: row;
+}
+.banner.active{
+    right: 300px;
+}
+.banner::before{
+    position: absolute;
+    content: '';
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.45);
+}
+.banner .nav{
+    z-index: 10;
+    padding: 0 0 0 2.5em;
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 12%;
+    width: 94%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: row;
+}
+.banner .nav::before{
+    content: '';
+    top: 100%;
+    left: 0;
+    position: absolute;
+    height: 1px;
+    width: 100%;
+    background: #fff;
+    opacity: 0.6;
+}
+.banner .nav .logo{
+    margin-left: 5em;
+    text-align: center;
+}
+.banner .nav .logo a{
+    text-decoration: none;
+    color: #fff;
+    font-size: 2.5em;
+    font-weight: 600;
+    letter-spacing: 2px;
+    font-family: 'Bauhaus 93';
+}
+.banner .nav  ul li{
+    display: inline-block;
+    position: relative;
+    list-style: none;
+    margin-right: 3em;
+}
+.banner .nav  ul li a{
+    text-decoration: none;
+    font-size: 1.1em;
+    color: #fff;
+    letter-spacing: 2px;
+}
+.banner .nav ul li::after{
+    position: absolute;
+    content: '';
+    height: 2px;
+    width: 80%;
+    top: 120%;
+    left: 0;
+    background: #fff;
+    border-radius: 50px;
+    transform: scale(0);
+    visibility: hidden;
+    transition: transform linear 0.2s;
+}
+.banner .nav ul li:hover::after{
+    transform: scale(1);
+    visibility: visible;
+}
+.banner .title{
+    z-index: 10;
+    transform: translateY(-20%);
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+.banner .title h1{
+    color: #fff;
+    font-size: 5em;
+    letter-spacing: 5px;
+    font-weight: 100;
+    font-family: 'Bauhaus 93';
+}
+.banner .title p {
+    color: #fff;
+    font-size: 2em;
+    letter-spacing: 2px;
+    margin-bottom: 60px;
+}
+.banner .title a{
+    padding: 0.5em 1.5em;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.3);
+    outline-style: none;
+    color: #fff;
+    font-weight: 500;
+    letter-spacing: 1px;
+    font-size: 1.5em;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.banner .title a:hover{
+    color: #467b63;
+    background: rgba(255, 255, 255, 0.8);
+}
+.banner .side-bar{
+    z-index: 10;
+    position: absolute;
+    width: 6%;
+    height: 100%;
+    top: 0;
+    right: 0;
+}
+.banner .side-bar::before{
+    position: absolute;
+    content: '';
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 1px;
+    background: #fff;
+    opacity: 0.6;
+}
+.banner .side-bar .menu-bar{
+    height: 12%;
+    background:url('img/menu.png') no-repeat;
+    background-position: center;
+    background-size: 25px;
+    cursor: pointer;
+}
+.banner .side-bar .menu-bar.active{
+    height: 12%;
+    background: url('img/close.png') no-repeat;
+    background-position: center;
+    background-size: 25px;
+    cursor: pointer;
+}
+.banner .side-bar .sci-icon{
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+.banner .side-bar .sci-icon::before{
+    position: absolute;
+    content: '';
+    left: 0;
+    top: 12%;
+    height: 1px;
+    width: 100%;
+    background: #ffff;
+    opacity: 0.6;
+}
+.banner .side-bar .sci-icon ul{
+    list-style: none;
+    text-align: center;
+    transform: translateY(-50%);
+}
+.banner .side-bar .sci-icon ul li{
+    margin-bottom: -25px;
+}
+.banner .side-bar .sci-icon ul a{
+    text-align: center;
+}
+.banner .side-bar .sci-icon ul a img{
+    transform: scale(0.35);
+    filter: invert(0.2);
+    transition: 0.2s linear;
+}
+.banner .side-bar .sci-icon ul a img:hover{
+    filter: invert(0);
+}
+.banner .cloud{
+    position: absolute;
+    left: -50px;
+    pointer-events: none;
+}
+.banner .cloud img{
+    transform: scale(0.1);
+    animation: cloud 6s linear infinite;
+    pointer-events: none;
+}
+.banner .boat {
+    position: absolute;
+    bottom: 0;
+    left: 70vw;
+    pointer-events: none;
+}
+.banner .boat img{
+    transform: scale(0.8) rotateY(30deg);
+    animation: boat 10s linear infinite;
+    pointer-events: none;
+}
+.banner .bottom-bar{
+    position: absolute;
+    bottom: 0;
+    right: 10%;
+    width: 80%;
+    height: 28vh;
+    background: linear-gradient(
+        to top,
+        rgba(255,255,255,0.3),
+        rgba(255,255,255,0.1)
+    );
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+}
+.banner .bottom-bar .item{
+    padding-top: 25px;
+    transition: 0.5s ease-in-out;
+    width: 25%;
+    height: 100%;
+    text-align: center;
+    position: relative;
+}
+.banner .bottom-bar .item:not(:first-child)::before{
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10%;
+    width: 1px;
+    height: 80%;
+    background: #fff;
+    opacity: 0.6;
+}
+.banner .bottom-bar .item::after{
+    content: '';
+    position: absolute;
+    left: 10%;
+    bottom: 20%;
+    width: 80%;
+    height: 1px;
+    background: #fff;
+    opacity: 0.6;
+}
+
+.banner .bottom-bar .item .hover-bar{
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 3px;
+    background: #fff;
+    top: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    visibility: hidden;
+    border-radius: 20px;
+    transition: 0.5s ease-in-out;
+}
+
+.banner .bottom-bar .item .img-box{
+    transition: 0.5s ease-in-out;
+    width: 100%;
+    height: 55%;
+}
+
+.banner .bottom-bar .item:hover .img-box img{
+    opacity: 1;
+}
+.banner .bottom-bar .item .img-box img {
+    width: 90%;
+    height: 100%;
+    border-radius: 10px;
+    object-fit: cover;
+    opacity: 0.7;
+    transition: 0.5s;
+}
+.banner .bottom-bar .item:hover .hover-bar{
+    opacity:1;
+    visibility: visible;
+}
+.banner .bottom-bar .item:hover{
+    background: rgba(255, 255, 255, 0.2);
+}
+.banner .bottom-bar .item p{
+    transition: 0.5s ease-in-out;
+    color: #ffff;
+    opacity: 0.7;
+    margin: 0 0 15px 0;
+    letter-spacing: 1px;
+    font-size: 1.2em;
+}
+.banner .bottom-bar .item a{
+    position: absolute;
+    text-decoration: none;
+    color: #fff;
+    font-size: 1em;
+    letter-spacing: 1px;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 7%;
+    visibility: hidden;
+    opacity: 0;
+    transition: 0.5s ease-in-out;
+}
+.banner .bottom-bar .item:hover a{
+    opacity: 1;
+    visibility: visible;
+}
+.banner .bottom-bar .item:hover p{
+    transform: translateY(-50%);
+    opacity: 1;
+}
+.banner .bottom-bar .item:hover .img-box{
+    transform: translateY(-10%);
+}
+@keyframes cloud {
+    0%{
+        transform: translateX(-30vw) scale(0.8);
+        opacity: 0;
+    }
+    10%{
+        opacity: 0.3;
+    }
+    30%{
+        opacity: 0.25;
+    }
+    50%{
+        opacity: 0.2;
+    }
+    70%{
+        opacity: 0.1;
+    }
+    100%{
+        transform: translateX(30vw) scale(0.4);
+        opacity: 0;
+    }
+}
+@keyframes boat{
+    0%{
+        transform: rotateY(1deg) translateY(20vh) scale(0.8);
+    }
+    20%{
+        opacity: 1;
+    }
+    50%{
+        opacity: 0.7;
+    }
+    70%{
+        opacity: 0.5;
+    }
+    100%{
+        transform: rotateY(1deg) translateY(20vh) scale(0.5);
+    }
+
+}
+/* ==========================================================================
+   PRELOADER
+   Full-screen overlay shown while the page (including images) is loading.
+   Hidden by main.js once window "load" fires. Kept out of the tab order
+   and hidden immediately for users with JavaScript disabled (see <noscript>
+   in index.html).
+   ========================================================================== */
+.preloader{
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 1.2em;
+    background: #12261e;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+.preloader.hidden{
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+.preloader-spinner{
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 4px solid rgba(255,255,255,0.2);
+    border-top-color: #fff;
+    animation: spin 0.9s linear infinite;
+}
+.preloader-text{
+    color: #fff;
+    letter-spacing: 3px;
+    font-family: 'Bauhaus 93';
+    font-size: 1.3em;
+}
+@keyframes spin{
+    to{ transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   SHARED SECTION HELPERS
+   ========================================================================== */
+.section-heading{
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 3em auto;
+    padding: 0 1em;
+}
+.section-heading h2{
+    font-family: 'Bauhaus 93';
+    font-size: 2.4em;
+    color: #1f3d30;
+    letter-spacing: 1px;
+    margin-bottom: 0.3em;
+}
+.section-heading p{
+    color: #555;
+    font-size: 1.1em;
+}
+
+/* Simple scroll-reveal: elements start slightly lower/transparent and
+   settle into place once main.js marks them "in-view" via IntersectionObserver. */
+.reveal{
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.in-view{
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   ABOUT
+   ========================================================================== */
+.about{
+    position: relative;
+    z-index: 10;
+    padding: 6em 8% ;
+    background: #fff;
+}
+.about-content{
+    display: flex;
+    align-items: center;
+    gap: 4em;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.about-img{
+    flex: 1;
+}
+.about-img img{
+    width: 100%;
+    border-radius: 12px;
+    object-fit: cover;
+    max-height: 420px;
+}
+.about-text{
+    flex: 1;
+}
+.about-text h2{
+    font-family: 'Bauhaus 93';
+    font-size: 2.2em;
+    color: #1f3d30;
+    margin-bottom: 0.5em;
+}
+.about-text p{
+    color: #555;
+    line-height: 1.7;
+    font-size: 1.1em;
+}
+.about-stats{
+    display: flex;
+    gap: 2em;
+    margin-top: 2em;
+}
+.about-stats .stat h3{
+    font-size: 2em;
+    color: #467b63;
+    font-family: 'Bauhaus 93';
+}
+.about-stats .stat p{
+    font-size: 0.9em;
+    color: #777;
+}
+
+/* ==========================================================================
+   TOUR
+   ========================================================================== */
+.tour{
+    position: relative;
+    z-index: 10;
+    padding: 6em 8%;
+    background: #f6f7f5;
+}
+.tour-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 2em;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.tour-card{
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.tour-card:hover{
+    transform: translateY(-8px);
+    box-shadow: 0 16px 34px rgba(0,0,0,0.12);
+}
+.tour-card img{
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+.tour-card-info{
+    padding: 1.4em;
+}
+.tour-card-info h3{
+    font-family: 'Bauhaus 93';
+    color: #1f3d30;
+    font-size: 1.4em;
+    margin-bottom: 0.4em;
+}
+.tour-card-info p{
+    color: #666;
+    font-size: 0.95em;
+    margin-bottom: 1em;
+    min-height: 2.6em;
+}
+.tour-card-info a{
+    display: inline-block;
+    text-decoration: none;
+    color: #fff;
+    background: #467b63;
+    padding: 0.5em 1.2em;
+    border-radius: 30px;
+    font-size: 0.9em;
+    letter-spacing: 0.5px;
+    transition: 0.3s;
+}
+.tour-card-info a:hover{
+    background: #1f3d30;
+}
+
+/* ==========================================================================
+   CONTACT
+   ========================================================================== */
+.contact{
+    position: relative;
+    z-index: 10;
+    padding: 6em 8%;
+    background: #1f3d30;
+    color: #fff;
+}
+.contact-wrap{
+    display: flex;
+    gap: 4em;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.contact-info,
+.contact-form{
+    flex: 1;
+}
+.contact-info h2{
+    font-family: 'Bauhaus 93';
+    font-size: 2.2em;
+    margin-bottom: 0.5em;
+}
+.contact-info p{
+    opacity: 0.85;
+    line-height: 1.7;
+    margin-bottom: 1.5em;
+}
+.contact-details{
+    list-style: none;
+    margin-bottom: 1.5em;
+}
+.contact-details li{
+    margin-bottom: 0.6em;
+    opacity: 0.9;
+}
+.contact-social{
+    list-style: none;
+    display: flex;
+    gap: 1em;
+}
+.contact-social img{
+    width: 22px;
+    filter: invert(1);
+    opacity: 0.8;
+    transition: 0.2s;
+}
+.contact-social img:hover{
+    opacity: 1;
+}
+.contact-form{
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+}
+.contact-form .form-row{
+    display: flex;
+    gap: 1em;
+}
+.contact-form input,
+.contact-form textarea{
+    width: 100%;
+    padding: 0.9em 1em;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    font-family: 'Roboto', sans-serif;
+    resize: vertical;
+}
+.contact-form input::placeholder,
+.contact-form textarea::placeholder{
+    color: rgba(255,255,255,0.6);
+}
+.contact-form input:focus,
+.contact-form textarea:focus{
+    outline: none;
+    border-color: #fff;
+}
+.contact-form button{
+    align-self: flex-start;
+    padding: 0.7em 2em;
+    background: #fff;
+    color: #1f3d30;
+    border: none;
+    border-radius: 30px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.contact-form button:hover{
+    background: #cfe3d9;
+}
+.form-status{
+    font-size: 0.9em;
+    min-height: 1.2em;
+}
+.form-status.success{ color: #8be0a8; }
+.form-status.error{ color: #ff9d9d; }
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.footer{
+    position: relative;
+    z-index: 10;
+    background: #142219;
+    color: #fff;
+    padding: 3em 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5em;
+}
+.footer-logo{
+    font-family: 'Bauhaus 93';
+    font-size: 1.4em;
+    letter-spacing: 2px;
+}
+.footer-links{
+    list-style: none;
+    display: flex;
+    gap: 1.5em;
+}
+.footer-links a{
+    color: #fff;
+    text-decoration: none;
+    opacity: 0.8;
+    font-size: 0.95em;
+}
+.footer-links a:hover{
+    opacity: 1;
+}
+.footer-social{
+    list-style: none;
+    display: flex;
+    gap: 1em;
+}
+.footer-social img{
+    width: 18px;
+    filter: invert(1);
+    opacity: 0.7;
+}
+.footer-social img:hover{
+    opacity: 1;
+}
+.footer-copy{
+    width: 100%;
+    text-align: center;
+    opacity: 0.6;
+    font-size: 0.85em;
+}
+
+/* ==========================================================================
+   BACK TO TOP BUTTON
+   ========================================================================== */
+#back-to-top{
+    position: fixed;
+    right: 1.5em;
+    bottom: 1.5em;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: none;
+    background: #467b63;
+    color: #fff;
+    font-size: 1.2em;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: 0.3s ease;
+    z-index: 500;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+}
+#back-to-top.visible{
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+#back-to-top:hover{
+    background: #1f3d30;
+}
+
+/* ==========================================================================
+   RESPONSIVE / MOBILE
+   ========================================================================== */
+@media (max-width:992px){
+    .banner .title h1{
+        font-size: 3.5em;
+    }
+    .about-content{
+        gap: 2.5em;
+    }
+}
+
+@media (max-width:768px){
+    :root{
+        --menu-width: 78vw;
+    }
+    .banner .nav{
+        width: 88%;
+        padding: 0;
+    }
+    .banner .nav .logo{
+        margin-left: 3.5em;
+    }
+    .banner .nav .menu{
+        visibility: hidden;
+    }
+    .banner .title h1{
+        font-size: 2.6em;
+        letter-spacing: 2px;
+    }
+    .banner .title p{
+        font-size: 1.2em;
+        margin-bottom: 30px;
+        text-align: center;
+        padding: 0 1em;
+    }
+    .banner .title a{
+        font-size: 1.1em;
+    }
+    .banner .side-bar{
+        width: 50px;
+    }
+    .banner .side-bar .sci-icon ul a img{
+        transform: scale(0.28);
+    }
+    .banner .bottom-bar{
+        right: 0;
+        width: 100%;
+        height: auto;
+        padding: 1em 0;
+        overflow-x: auto;
+        justify-content: flex-start;
+        scrollbar-width: thin;
+    }
+    .banner .bottom-bar .item{
+        min-width: 65%;
+        flex: 0 0 auto;
+        padding-top: 10px;
+    }
+    .banner .bottom-bar .item .img-box{
+        height: 45vw;
+        max-height: 180px;
+    }
+    /* Off-canvas menu width follows --menu-width instead of a fixed 300px
+       so it never overflows narrow screens. */
+    .side-menu{
+        width: var(--menu-width, 300px);
+    }
+    .side-menu::before{
+        width: var(--menu-width, 300px);
+    }
+    .banner.active{
+        right: var(--menu-width, 300px);
+    }
+
+    .about-content{
+        flex-direction: column;
+    }
+    .about-img img{
+        max-height: 260px;
+    }
+    .about-stats{
+        flex-wrap: wrap;
+        gap: 1.5em;
+    }
+
+    .contact-wrap{
+        flex-direction: column;
+        gap: 3em;
+    }
+
+    .footer{
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width:480px){
+    :root{
+        --menu-width: 86vw;
+    }
+    .banner .title h1{
+        font-size: 2em;
+    }
+    .banner .boat{
+        display: none;
+    }
+    .contact-form .form-row{
+        flex-direction: column;
+    }
+    .about, .tour, .contact{
+        padding: 4em 6%;
+    }
+    .section-heading h2{
+        font-size: 1.9em;
+    }
+}
