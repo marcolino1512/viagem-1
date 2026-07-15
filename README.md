@@ -4,6 +4,8 @@ Landing page de uma agência de viagens fictícia focada em destinos asiáticos
 (Japão, China, Coreia e Tailândia). Projeto simples em **HTML + CSS + JavaScript
 puro**, sem frameworks nem build step — basta abrir o `index.html`.
 
+🔗 **Demo online:** https://marcolino1512.github.io/viagem-1/
+
 ## Estrutura do projeto
 
 ```
